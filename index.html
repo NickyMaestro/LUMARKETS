@@ -22,7 +22,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .section{max-width:1100px;margin:auto;padding:0 18px 30px}
 .card{background:#fff;border:1px solid #eee;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
 .card img{width:100%;height:190px;object-fit:cover;background:#f5f5f5}
-.card-body{padding:12px}.price{color:#d60000;font-weight:900;font-size:18px;margin:6px 0}.old{color:#999;text-decoration:line-through;font-size:13px;font-weight:normal}
+.card-body{padding:12px}.price{color:#d60000;font-weight:900;font-size:18px;margin:6px 0}.old{color:#999;text-decoration:line-through;font-size:13px}
 .p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
 .form-box{max-width:600px;margin:0 auto;background:#fff;border:2px solid #d60000;border-radius:15px;padding:20px}
 .form-box label{font-weight:bold;font-size:13px;display:block;margin-top:12px}
@@ -32,20 +32,20 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .stat{background:#fff;border:2px solid #d60000;border-radius:12px;padding:15px;text-align:center}
 .stat b{font-size:26px;color:#d60000;display:block}.stat span{font-size:13px;color:#666}
 .table-wrap{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #eee;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}
 th{background:#d60000;color:#fff;padding:10px;text-align:left} td{padding:10px;border-bottom:1px solid #eee;vertical-align:top}
 select.status{padding:6px;border-radius:8px;border:1px solid #ddd;font-weight:bold}
 .badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold;color:#fff}
-.b-pending{background:#ff9800}.b-confirmed{background:#2196F3}.b-delivery{background:#9c27b0}.b-delivered{background:#4CAF50}.b-cancelled{background:#999}
-.small-btn{padding:6px 10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12px;margin:2px}
-footer{background:#222;color:#fff;padding:25px 18px;text-align:center;margin-top:20px}
-#cartDrawer{position:fixed;right:0;top:0;width:340px;max-width:92%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,0.2);padding:20px;display:none;z-index:200;overflow-y:auto}
+.b-pending{background:#ff9800}.b-confirmed{background:#2196F3}.b-delivery{background:#9c27b0}.b-delivered{background:#4CAF50}.b-paid{background:#00b894}.b-cancelled{background:#999}
+.small-btn{padding:7px 10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12px;margin:2px}
+footer{background:#222;color:#fff;padding:25px 18px;text-align:center}
+#cartDrawer{position:fixed;right:0;top:0;width:360px;max-width:92%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,0.2);padding:20px;display:none;z-index:200;overflow-y:auto}
 @media(max-width:600px){.hero h1{font-size:25px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">LUMARKET MARKETPLACE | Till: 6889219 | WhatsApp: 0740263610 | Free Delivery Around Laikipia University</div>
+<div class="topbar">LUMARKET - SAFE BUYING | Pay to Till: 6889219 | We Hold Money Until You Confirm Delivery</div>
 
 <header>
   <div class="logo" id="logoSecret">LU<span>MARKET</span><small>BUY & SELL NEAR LAikipia UNI</small></div>
@@ -55,8 +55,8 @@ footer{background:#222;color:#fff;padding:25px 18px;text-align:center;margin-top
 </header>
 
 <div class="hero">
-  <h1>Buy & Sell Anything<br>Near Laikipia University</h1>
-  <p>Sellers upload a photo. Buyers find it. You control the delivery.</p>
+  <h1>Buy Safely.<br>We Hold Your Money Until Delivery.</h1>
+  <p>1. Buyer pays to Till 6889219 &nbsp; 2. We tell Seller &nbsp; 3. We Deliver &nbsp; 4. You click DELIVERED → Seller gets paid</p>
   <a href="#" onclick="showTab('buy');return false;">I WANT TO BUY</a>
   <a href="#" onclick="showTab('sell');return false;" style="background:transparent;color:#fff;border:2px solid #fff;">I WANT TO SELL</a>
 </div>
@@ -64,11 +64,13 @@ footer{background:#222;color:#fff;padding:25px 18px;text-align:center;margin-top
 <div class="tabs">
   <button id="tabBuy" class="active" onclick="showTab('buy')">🛒 BUY</button>
   <button id="tabSell" onclick="showTab('sell')">📸 SELL</button>
+  <button id="tabTrack" onclick="showTab('track')">📦 TRACK MY ORDER</button>
   <button onclick="showTab('how')">❓ HOW IT WORKS</button>
 </div>
 
 <!-- BUY -->
 <div id="buySection" class="section">
+  <div style="background:#fff3cd;border:2px solid #ffc107;padding:12px;border-radius:12px;margin-bottom:15px;text-align:center;"><b>🛡️ SAFE:</b> You pay LUMARKET, NOT the seller. We only pay seller AFTER you click <b>I HAVE RECEIVED IT</b>. Seller contact is hidden.</div>
   <h2 style="color:#d60000;">Marketplace - All Items</h2>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;">
     <button class="btn btn-white" onclick="setCat('all')">All</button>
@@ -84,79 +86,82 @@ footer{background:#222;color:#fff;padding:25px 18px;text-align:center;margin-top
 <!-- SELL -->
 <div id="sellSection" class="section" style="display:none;">
   <div class="form-box">
-    <h2 style="color:#d60000;text-align:center;">📸 Sell Your Item - FREE</h2>
+    <h2 style="color:#d60000;text-align:center;">📸 Sell Your Item - Get Paid After Delivery</h2>
+    <p style="text-align:center;font-size:13px;">Buyer pays LUMARKET → We tell you → You give us item → We deliver → Buyer clicks DELIVERED → We send you money. You NEVER talk to buyer.</p>
     <label>1. Photo of Item *</label>
     <input type="file" accept="image/*" onchange="previewImage(event)">
     <img id="previewImg" class="preview">
     <label>Item Name *</label><input type="text" id="itemName" placeholder="e.g. 6kg Gas + Burner">
     <label>Category</label><select id="itemCat"><option value="gas">Gas</option><option value="sound">Woofers & Stands</option><option value="appliance">Appliances</option><option value="kitchen">Utensils</option><option value="fashion">Fashion</option><option value="other">Other</option></select>
-    <label>Price KES *</label><input type="number" id="itemPrice" placeholder="4500">
+    <label>Price You Want KES * (LUMARKET takes 10% commission)</label><input type="number" id="itemPrice" placeholder="4500" onkeyup="calcSellerPay()">
+    <p id="sellerPayInfo" style="font-size:13px;color:#d60000;font-weight:bold;margin-top:5px;">You will receive: KES 0 after delivery (Commission: KES 0)</p>
     <label>Condition</label><select id="itemCondition"><option>New</option><option>Used - Like New</option><option>Used - Good</option></select>
     <label>Description</label><textarea id="itemDesc" placeholder="Describe item..."></textarea>
     <label>Your Name *</label><input type="text" id="sellerName" placeholder="e.g. Kevin">
-    <label>Your WhatsApp *</label><input type="text" id="sellerPhone" placeholder="0740263610">
+    <label>Your WhatsApp / M-Pesa Number * (For payment after delivery - HIDDEN from buyers)</label><input type="text" id="sellerPhone" placeholder="0740263610">
     <label>Location</label><input type="text" id="sellerLocation" placeholder="Near Laikipia University">
     <button class="btn btn-red" style="width:100%;margin-top:15px;padding:14px;" onclick="publishItem()">PUBLISH MY ITEM →</button>
-    <p style="text-align:center;font-size:12px;margin-top:8px;">Boost your item: Pay KES 100 to Till 6889219 to go to TOP for 7 days</p>
+    <p style="text-align:center;font-size:12px;margin-top:8px;">Your phone is HIDDEN. Buyers cannot contact you. Only LUMARKET will WhatsApp you when your item is sold.</p>
   </div>
 </div>
 
-<!-- ADMIN - HIDDEN - Only opens with secret link or logo hold -->
+<!-- TRACK ORDER - BUYER CONFIRMS DELIVERY -->
+<div id="trackSection" class="section" style="display:none;">
+  <div class="form-box">
+    <h2 style="color:#d60000;text-align:center;">📦 Track My Order</h2>
+    <p style="text-align:center;font-size:13px;">Enter your Order ID (e.g. LU1234) and phone to check your order. When you receive your item, click <b>I HAVE RECEIVED IT</b> to release payment to seller.</p>
+    <label>Order ID *</label>
+    <input type="text" id="trackOrderId" placeholder="e.g. LU1234">
+    <label>Your Phone *</label>
+    <input type="text" id="trackPhone" placeholder="0740263610">
+    <button class="btn btn-red" style="width:100%;margin-top:12px;padding:14px;" onclick="trackOrder()">TRACK MY ORDER →</button>
+    <div id="trackResult" style="margin-top:15px;"></div>
+  </div>
+</div>
+
+<!-- ADMIN - HIDDEN -->
 <div id="adminSection" class="section" style="display:none;">
   <div id="adminLogin" class="form-box">
     <h2 style="color:#d60000;text-align:center;">🔐 Admin Login</h2>
-    <p style="text-align:center;font-size:13px;">Only you can access this.</p>
     <label>Admin PIN</label>
     <input type="password" id="adminPin" placeholder="Enter PIN">
     <button class="btn btn-red" style="width:100%;margin-top:15px;padding:14px;" onclick="adminLogin()">LOGIN TO ADMIN</button>
     <button class="btn" style="width:100%;margin-top:8px;background:#eee;" onclick="showTab('buy')">Back to Shop</button>
   </div>
-
   <div id="adminDashboard" style="display:none;">
-    <h2 style="color:#d60000;">📊 LUMARKET Admin Dashboard</h2>
-    <p>Welcome Boss! Control all orders & deliveries here. WhatsApp: 0740263610 | Till: 6889219</p>
+    <h2 style="color:#d60000;">📊 LUMARKET Admin - ESCROW Control</h2>
+    <p>Money Flow: Buyer → Till 6889219 (YOU) → Hold → Deliver → Buyer clicks DELIVERED → Pay Seller. You keep 10%.</p>
     <div class="admin-stats">
       <div class="stat"><b id="statOrders">0</b><span>Total Orders</span></div>
-      <div class="stat"><b id="statPending">0</b><span>Pending Orders</span></div>
+      <div class="stat"><b id="statPending">0</b><span>Waiting Payment</span></div>
       <div class="stat"><b id="statSales">0</b><span>Total Sales (KES)</span></div>
-      <div class="stat"><b id="statItems">0</b><span>Total Items Listed</span></div>
-      <div class="stat"><b id="statSellers">0</b><span>Total Sellers</span></div>
+      <div class="stat"><b id="statCommission">0</b><span>Your Commission (10%)</span></div>
+      <div class="stat"><b id="statToPay">0</b><span>To Pay Sellers</span></div>
     </div>
-
-    <h3 style="margin:20px 0 10px;color:#d60000;">📦 ORDERS - Control Purchases & Deliveries</h3>
+    <h3 style="margin:20px 0 10px;color:#d60000;">📦 ORDERS - You Control Everything</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+      <thead><tr><th>Order</th><th>Buyer (Hidden from Seller)</th><th>Item & Seller</th><th>Total / Seller Pay</th><th>Status</th><th>Action - WhatsApp Seller</th></tr></thead>
       <tbody id="ordersTable"></tbody>
     </table></div>
-    <button class="btn btn-dark" style="margin-top:10px;" onclick="clearOrders()">Clear All Orders</button>
-
-    <h3 style="margin:25px 0 10px;color:#d60000;">🛍️ ALL LISTINGS - Approve / Delete</h3>
+    <h3 style="margin:25px 0 10px;color:#d60000;">🛍️ ALL LISTINGS</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>Item</th><th>Seller</th><th>Price</th><th>Category</th><th>Action</th></tr></thead>
+      <thead><tr><th>Item</th><th>Seller (Hidden)</th><th>Price / Seller Gets</th><th>Action</th></tr></thead>
       <tbody id="listingsTable"></tbody>
     </table></div>
-
-    <h3 style="margin:25px 0 10px;color:#d60000;">🚚 DELIVERY TRACKING</h3>
-    <div class="form-box" style="max-width:100%;">
-      <label>Add New Delivery Manually</label>
-      <input type="text" id="delBuyer" placeholder="Buyer Name">
-      <input type="text" id="delItem" placeholder="Item e.g. Woofer">
-      <input type="text" id="delLocation" placeholder="Delivery Location e.g. Hostel B">
-      <select id="delStatus"><option>Pending</option><option>Confirmed</option><option>Out for Delivery</option><option>Delivered</option></select>
-      <button class="btn btn-red" style="margin-top:10px;" onclick="addManualOrder()">ADD DELIVERY</button>
-    </div>
-    <div id="deliveryList" style="margin-top:15px;"></div>
-    <button class="btn" style="margin-top:15px;background:#eee;" onclick="showTab('buy');document.getElementById('adminDashboard').style.display='none';document.getElementById('adminLogin').style.display='block';">Logout Admin</button>
   </div>
 </div>
 
 <!-- HOW -->
 <div id="howSection" class="section" style="display:none;">
-  <div class="card" style="padding:20px;text-align:center;">
-    <h2 style="color:#d60000;">How LUMARKET Works</h2>
-    <p><b>SELLER:</b> Upload photo → Add price + WhatsApp → Buyer contacts you</p><br>
-    <p><b>BUYER:</b> Search → Add to Cart → Checkout → Pay Till 6889219</p><br>
-    <p><b>ADMIN:</b> See order in Admin Panel → Confirm → Assign delivery → Mark Delivered</p>
+  <div class="card" style="padding:20px;">
+    <h2 style="color:#d60000;text-align:center;">How LUMARKET Works - SAFE FOR EVERYONE</h2><br>
+    <p><b>1. SELLER LISTS:</b> Seller uploads photo + price. Phone is HIDDEN.</p><br>
+    <p><b>2. BUYER BUYS & PAYS:</b> Buyer pays to LUMARKET Till <b>6889219</b>. NOT to seller.</p><br>
+    <p><b>3. LUMARKET WHATSAPPS SELLER:</b> "Hi Kevin! Your Woofer sold for KES 6500 to a buyer in Hostel B. Bring it to us. After delivery you will be paid."</p><br>
+    <p><b>4. WE DELIVER:</b> LUMARKET delivers to buyer.</p><br>
+    <p><b>5. BUYER CLICKS DELIVERED:</b> Buyer goes to TRACK MY ORDER → Enters Order ID → Clicks "I HAVE RECEIVED IT"</p><br>
+    <p><b>6. SELLER GETS PAID:</b> After buyer confirms, LUMARKET sends seller money via M-Pesa (Price minus 10% commission).</p><br>
+    <p style="text-align:center;color:#d60000;"><b>Buyer and Seller NEVER talk to each other. LUMARKET controls everything.</b></p>
   </div>
 </div>
 
@@ -164,16 +169,18 @@ footer{background:#222;color:#fff;padding:25px 18px;text-align:center;margin-top
   <h3>Your Cart <span style="float:right;cursor:pointer;" onclick="toggleCart()">X</span></h3>
   <div id="cartItems"></div>
   <h3 style="margin-top:12px;">Total: KES <span id="cartTotal">0</span></h3>
-  <input type="text" id="buyerName" placeholder="Your Name" style="width:100%;padding:10px;margin-top:10px;border:1px solid #ddd;border-radius:8px;">
-  <input type="text" id="buyerLocation" placeholder="Hostel / Location" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
-  <input type="text" id="buyerPhone" placeholder="Your Phone" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
-  <button class="btn btn-green" style="width:100%;margin-top:12px;" onclick="checkout()">CHECKOUT VIA WHATSAPP + SAVE TO ADMIN</button>
-  <p style="font-size:12px;margin-top:8px;">Pay via M-Pesa Till: <b style="color:#d60000;">6889219</b></p>
+  <input type="text" id="buyerName" placeholder="Your Name *" style="width:100%;padding:10px;margin-top:10px;border:1px solid #ddd;border-radius:8px;">
+  <input type="text" id="buyerLocation" placeholder="Delivery Location - Hostel / Room *" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
+  <input type="text" id="buyerPhone" placeholder="Your Phone *" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
+  <input type="text" id="mpesaCode" placeholder="M-Pesa Code after paying Till 6889219 e.g. QK7X..." style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
+  <div style="background:#fff3cd;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;">
+    <b>HOW TO PAY:</b><br>1. Go to M-Pesa → Lipa na M-Pesa → Buy Goods<br>2. Till: <b style="color:#d60000;font-size:16px;">6889219</b><br>3. Amount: <b>KES <span id="payAmount">0</span></b><br>4. Enter PIN → Copy M-Pesa Code → Paste above
+  </div>
+  <button class="btn btn-green" style="width:100%;margin-top:12px;" onclick="checkout()">I HAVE PAID - PLACE ORDER</button>
+  <p style="font-size:12px;margin-top:8px;">Your money is safe. We hold it until you click DELIVERED. We will WhatsApp the seller for you.</p>
 </div>
 
-<footer>
-  <h3>LUMARKET</h3><p>Near Laikipia University, Nyahururu | WhatsApp: 0740263610 | Till: 6889219</p>
-</footer>
+<footer><h3>LUMARKET</h3><p>Near Laikipia University, Nyahururu | WhatsApp: 0740263610 | Till: 6889219</p><p style="font-size:12px;">Buyer pays LUMARKET. Seller is paid after buyer confirms delivery.</p></footer>
 
 <script>
 let defaultProducts = [
@@ -186,18 +193,25 @@ let sellerProducts = JSON.parse(localStorage.getItem('lumarket_items')||'[]');
 let allProducts = [...defaultProducts, ...sellerProducts];
 let orders = JSON.parse(localStorage.getItem('lumarket_orders')||'[]');
 let currentCat='all', cart=[], tempImage="", isAdmin=false;
+const COMMISSION = 0.10;
 
 function showTab(tab){
-  ['buySection','sellSection','adminSection','howSection'].forEach(id=>document.getElementById(id).style.display='none');
+  ['buySection','sellSection','adminSection','howSection','trackSection'].forEach(id=>document.getElementById(id).style.display='none');
   document.getElementById(tab+'Section').style.display='block';
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
   if(tab==='buy') document.getElementById('tabBuy').classList.add('active');
   if(tab==='sell') document.getElementById('tabSell').classList.add('active');
+  if(tab==='track') document.getElementById('tabTrack').classList.add('active');
   if(tab==='buy') render();
   if(tab==='admin') renderAdmin();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function setCat(c){ currentCat=c; render(); }
+function calcSellerPay(){
+  let price=parseInt(document.getElementById('itemPrice').value||0);
+  let commission=Math.round(price*COMMISSION); let sellerGets=price-commission;
+  document.getElementById('sellerPayInfo').innerText=`You will receive: KES ${sellerGets.toLocaleString()} after delivery (Commission: KES ${commission.toLocaleString()})`;
+}
 function previewImage(e){
   let f=e.target.files[0]; if(!f) return;
   let r=new FileReader(); r.onload=function(ev){ tempImage=ev.target.result; let img=document.getElementById('previewImg'); img.src=tempImage; img.style.display='block'; }; r.readAsDataURL(f);
@@ -208,117 +222,166 @@ function publishItem(){
   if(!tempImage){ alert("Upload photo first"); return; }
   let item={name,price:parseInt(price),old:parseInt(price)+500,cat:document.getElementById('itemCat').value,cond:document.getElementById('itemCondition').value,desc:document.getElementById('itemDesc').value,seller,phone,loc:document.getElementById('sellerLocation').value||"Near Laikipia University",img:tempImage};
   sellerProducts.push(item); localStorage.setItem('lumarket_items',JSON.stringify(sellerProducts)); allProducts=[...defaultProducts,...sellerProducts];
-  alert("✅ Item is LIVE!"); showTab('buy');
+  alert("✅ Item is LIVE! Buyers will pay LUMARKET, we will WhatsApp you when it sells."); showTab('buy');
 }
 function render(){
   let q=document.getElementById('searchInput').value.toLowerCase();
   let list=allProducts.filter(p=>(currentCat==='all'||p.cat===currentCat)&&p.name.toLowerCase().includes(q));
   document.getElementById('productGrid').innerHTML=list.map((p,i)=>{
     let idx=allProducts.indexOf(p);
-    return `<div class="card"><img src="${p.img}"><div class="card-body"><b>${p.name}</b><div class="price">KES ${p.price.toLocaleString()} <span class="old">KES ${p.old.toLocaleString()}</span></div><p style="font-size:12px;color:#666;">Seller: <b style="color:#d60000;">${p.seller}</b> | ${p.loc} | ${p.cond}<br>${p.desc}</p><button class="btn btn-red" style="width:100%;margin-top:8px;" onclick="addToCart(${idx})">ADD TO CART</button><button class="btn btn-green" style="width:100%;margin-top:6px;" onclick="buySingle(${idx})">I WANT THIS - WHATSAPP SELLER</button></div></div>`;
+    return `<div class="card"><img src="${p.img}"><div class="card-body"><b>${p.name}</b><div class="price">KES ${p.price.toLocaleString()} <span class="old">KES ${p.old.toLocaleString()}</span></div><p style="font-size:12px;color:#666;">Seller: <b style="color:#d60000;">${p.seller}</b> | ${p.loc} | ${p.cond}<br>${p.desc}<br><span style="color:green;">✓ Verified by LUMARKET - Pay to Till 6889219</span></p><button class="btn btn-red" style="width:100%;margin-top:8px;" onclick="addToCart(${idx})">BUY NOW - PAY TO LUMARKET</button></div></div>`;
   }).join('')||'<p>No items found</p>';
 }
-function addToCart(idx){ cart.push(allProducts[idx]); updateCart(); alert(allProducts[idx].name+" added!"); }
+function addToCart(idx){ cart.push(allProducts[idx]); updateCart(); toggleCart(); }
 function updateCart(){
   document.getElementById('cartCount').innerText=cart.length;
   let total=cart.reduce((s,p)=>s+p.price,0);
   document.getElementById('cartTotal').innerText=total.toLocaleString();
-  document.getElementById('cartItems').innerHTML=cart.map(p=>`<div style="border-bottom:1px solid #eee;padding:8px 0;"><b>${p.name}</b><br>KES ${p.price.toLocaleString()} - Seller: ${p.seller}</div>`).join('')||'<p>Cart empty</p>';
+  document.getElementById('payAmount').innerText=total.toLocaleString();
+  document.getElementById('cartItems').innerHTML=cart.map(p=>`<div style="border-bottom:1px solid #eee;padding:8px 0;"><b>${p.name}</b><br>KES ${p.price.toLocaleString()} - Seller: ${p.seller} (Hidden Contact)</div>`).join('')||'<p>Cart empty</p>';
 }
 function toggleCart(){ let d=document.getElementById('cartDrawer'); d.style.display=d.style.display==='block'?'none':'block'; updateCart(); }
-function buySingle(idx){
-  let p=allProducts[idx]; let wa=p.phone.startsWith('0')?'254'+p.phone.slice(1):p.phone;
-  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Hi ${p.seller}! I want your item on LUMARKET: ${p.name} - KES ${p.price}`)}`,'_blank');
-}
 function checkout(){
   if(cart.length===0){ alert("Cart empty"); return; }
-  let name=document.getElementById('buyerName').value||'Buyer';
-  let loc=document.getElementById('buyerLocation').value||'Not given';
-  let phone=document.getElementById('buyerPhone').value||'Not given';
+  let name=document.getElementById('buyerName').value.trim();
+  let loc=document.getElementById('buyerLocation').value.trim();
+  let phone=document.getElementById('buyerPhone').value.trim();
+  let mpesa=document.getElementById('mpesaCode').value.trim();
+  if(!name||!loc||!phone){ alert("Fill Your Name, Location, Phone"); return; }
+  if(!mpesa){ alert("Please pay to Till 6889219 first, then enter your M-Pesa Code"); return; }
   let total=cart.reduce((s,p)=>s+p.price,0);
-  let items=cart.map(p=>`${p.name} (KES ${p.price}) - Seller: ${p.seller}`).join(", ");
-  let order={id:'LU'+Math.floor(1000+Math.random()*9000), buyer:name, phone:phone, location:loc, items:items, total:total, status:'Pending', date:new Date().toLocaleString()};
-  orders.unshift(order); localStorage.setItem('lumarket_orders',JSON.stringify(orders));
-  let msg=`Hi LUMARKET! New Order ${order.id}:\nBuyer: ${name}\nPhone: ${phone}\nLocation: ${loc}\nItems: ${items}\nTotal: KES ${total}\nPayment: Till 6889219`;
+  cart.forEach(p=>{
+    let commission=Math.round(p.price*COMMISSION); let sellerGets=p.price-commission;
+    let order={id:'LU'+Math.floor(1000+Math.random()*9000), buyer:name, buyerPhone:phone, location:loc, mpesaCode:mpesa, item:p.name, itemPrice:p.price, seller:p.seller, sellerPhone:p.phone, sellerGets:sellerGets, commission:commission, status:'Pending - Verify Payment', date:new Date().toLocaleString()};
+    orders.unshift(order);
+  });
+  localStorage.setItem('lumarket_orders',JSON.stringify(orders));
+  let itemsList=cart.map(p=>`${p.name} - KES ${p.price} (Seller: ${p.seller})`).join("\n");
+  let orderIds = orders.slice(0, cart.length).map(o=>o.id).join(", ");
+  let msg=`Hi LUMARKET! NEW ORDER!\nBuyer: ${name}\nPhone: ${phone}\nLocation: ${loc}\nM-Pesa Code: ${mpesa}\nOrder IDs: ${orderIds}\nItems:\n${itemsList}\nTotal Paid: KES ${total} to Till 6889219\nPlease confirm payment and WhatsApp sellers.`;
   cart=[]; updateCart(); toggleCart();
-  alert("✅ Order saved! Admin will see it in Admin Panel.");
+  alert(`✅ Order placed! Your Order ID(s): ${orderIds}\n\nSave this ID! You will use it to click DELIVERED after you receive your item.`);
   window.open(`https://wa.me/254740263610?text=${encodeURIComponent(msg)}`,'_blank');
   renderAdmin();
 }
-// ADMIN FUNCTIONS
+
+// TRACK ORDER + BUYER DELIVERED BUTTON
+function trackOrder(){
+  let orderId = document.getElementById('trackOrderId').value.trim().toUpperCase();
+  let phone = document.getElementById('trackPhone').value.trim();
+  if(!orderId || !phone){ alert("Enter Order ID and Phone"); return; }
+  let idx = orders.findIndex(o => o.id === orderId);
+  if(idx === -1){ document.getElementById('trackResult').innerHTML = `<p style="color:red;text-align:center;"><b>Order not found.</b> Check your Order ID.</p>`; return; }
+  let o = orders[idx];
+  let cleanPhone = phone.replace(/\D/g,'');
+  let cleanOrderPhone = o.buyerPhone.replace(/\D/g,'');
+  if(cleanPhone.slice(-4) !== cleanOrderPhone.slice(-4)){
+    document.getElementById('trackResult').innerHTML = `<p style="color:red;text-align:center;">Phone does not match this order.</p>`; return;
+  }
+  let statusColor = o.status.includes('Pending') ? '#ff9800' : (o.status.includes('Delivered') || o.status.includes('Buyer Confirmed')) ? '#4CAF50' : o.status === 'Seller Paid' ? '#00b894' : '#2196F3';
+  let html = `<div style="border:2px solid ${statusColor};border-radius:12px;padding:15px;">
+      <h3 style="text-align:center;">Order ${o.id}</h3>
+      <p><b>Item:</b> ${o.item}</p>
+      <p><b>Price Paid:</b> KES ${o.itemPrice.toLocaleString()} to Till 6889219</p>
+      <p><b>M-Pesa Code:</b> ${o.mpesaCode}</p>
+      <p><b>Delivery Location:</b> ${o.location}</p>
+      <p><b>Status:</b> <span style="background:${statusColor};color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${o.status}</span></p>
+      <p style="font-size:12px;color:#666;margin-top:8px;">Timeline: Pending → Payment Confirmed → Seller Notified → Out for Delivery → Delivered → Seller Paid</p>`;
+  if(o.status === 'Out for Delivery' || o.status === 'Seller Notified' || o.status === 'Payment Confirmed'){
+    html += `<div style="background:#e8f5e9;padding:12px;border-radius:10px;margin-top:12px;text-align:center;">
+        <p><b>Have you received your item?</b><br>Only click this AFTER you have checked the item and it is working.</p>
+        <button class="btn btn-green" style="width:100%;margin-top:10px;padding:14px;font-size:16px;" onclick="buyerConfirmDelivery('${o.id}')">✅ YES, I HAVE RECEIVED IT - RELEASE PAYMENT TO SELLER</button>
+        <button class="btn" style="width:100%;margin-top:8px;background:#fff;border:2px solid #ff4444;color:#ff4444;" onclick="buyerReportProblem('${o.id}')">⚠️ NO, THERE IS A PROBLEM</button>
+      </div>`;
+  } else if(o.status.includes('Delivered') || o.status === 'Seller Paid'){
+    html += `<p style="background:#e8f5e9;padding:10px;border-radius:10px;margin-top:12px;text-align:center;">✅ <b>You confirmed delivery.</b> LUMARKET will now pay the seller. Thank you!</p>`;
+  } else {
+    html += `<p style="background:#fff3cd;padding:10px;border-radius:10px;margin-top:12px;text-align:center;">⏳ Your order is still being processed. The DELIVERED button will appear when your item is Out for Delivery.</p>`;
+  }
+  html += `</div>`;
+  document.getElementById('trackResult').innerHTML = html;
+}
+function buyerConfirmDelivery(orderId){
+  let idx = orders.findIndex(o => o.id === orderId);
+  if(idx === -1) return;
+  let o = orders[idx];
+  if(!confirm(`Confirm you have received: ${o.item}?\n\nThis will release KES ${o.sellerGets.toLocaleString()} to the seller. This cannot be undone.`)) return;
+  orders[idx].status = 'Delivered - Buyer Confirmed';
+  localStorage.setItem('lumarket_orders', JSON.stringify(orders));
+  let adminMsg = `🚨 LUMARKET - BUYER CONFIRMED DELIVERY!\n\nOrder: ${o.id}\nItem: ${o.item}\nBuyer: ${o.buyer} - ${o.location}\nBuyer Phone: ${o.buyerPhone}\n\n✅ Buyer has clicked "I HAVE RECEIVED IT"\n\nACTION NEEDED:\nPay Seller: ${o.seller} - ${o.sellerPhone}\nAmount to Pay Seller: KES ${o.sellerGets.toLocaleString()}\nYour Commission: KES ${o.commission.toLocaleString()}\n\nGo to Admin Panel and click PAY SELLER NOW.`;
+  let sellerWa = o.sellerPhone.startsWith('0') ? '254'+o.sellerPhone.slice(1) : o.sellerPhone;
+  let sellerMsg = `Hi ${o.seller}! 🎉 GOOD NEWS from LUMARKET!\n\nBuyer has CONFIRMED they received your item: ${o.item} (Order ${o.id})\n\nWe are now sending you KES ${o.sellerGets.toLocaleString()} via M-Pesa to ${o.sellerPhone}.\nThank you for selling with LUMARKET!`;
+  alert(`✅ Thank you! Delivery confirmed.\n\nLUMARKET will now pay the seller KES ${o.sellerGets.toLocaleString()}.`);
+  window.open(`https://wa.me/254740263610?text=${encodeURIComponent(adminMsg)}`,'_blank');
+  setTimeout(()=>{ if(confirm("Also notify seller that payment is coming?")){ window.open(`https://wa.me/${sellerWa}?text=${encodeURIComponent(sellerMsg)}`,'_blank'); } }, 1000);
+  trackOrder();
+}
+function buyerReportProblem(orderId){
+  let o = orders.find(o => o.id === orderId);
+  let reason = prompt("What is the problem? e.g. Item damaged, wrong item, not received");
+  if(!reason) return;
+  let msg = `⚠️ LUMARKET - BUYER REPORTED PROBLEM!\n\nOrder: ${o.id}\nItem: ${o.item}\nBuyer: ${o.buyer} - ${o.buyerPhone}\nLocation: ${o.location}\nProblem: ${reason}\n\nDO NOT PAY SELLER YET. Please contact buyer.`;
+  alert("Problem reported. LUMARKET will contact you. Seller will NOT be paid until resolved.");
+  window.open(`https://wa.me/254740263610?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ADMIN
 function adminLogin(){
   let pin=document.getElementById('adminPin').value;
   if(pin==='1234'){ isAdmin=true; document.getElementById('adminLogin').style.display='none'; document.getElementById('adminDashboard').style.display='block'; renderAdmin(); }
-  else alert("Wrong PIN! Default is 1234");
+  else alert("Wrong PIN!");
 }
 function renderAdmin(){
   if(!isAdmin) return;
   document.getElementById('statOrders').innerText=orders.length;
-  document.getElementById('statPending').innerText=orders.filter(o=>o.status==='Pending').length;
-  document.getElementById('statSales').innerText=orders.reduce((s,o)=>s+o.total,0).toLocaleString();
-  document.getElementById('statItems').innerText=allProducts.length;
-  let sellers=new Set(allProducts.map(p=>p.seller)); document.getElementById('statSellers').innerText=sellers.size;
+  document.getElementById('statPending').innerText=orders.filter(o=>o.status.includes('Pending')).length;
+  document.getElementById('statSales').innerText=orders.reduce((s,o)=>s+o.itemPrice,0).toLocaleString();
+  document.getElementById('statCommission').innerText=orders.filter(o=>o.status.includes('Delivered') || o.status==='Seller Paid').reduce((s,o)=>s+o.commission,0).toLocaleString();
+  document.getElementById('statToPay').innerText=orders.filter(o=>o.status.includes('Delivered')).reduce((s,o)=>s+o.sellerGets,0).toLocaleString();
   document.getElementById('ordersTable').innerHTML=orders.map((o,i)=>{
-    let badgeClass=o.status==='Pending'?'b-pending':o.status==='Confirmed'?'b-confirmed':o.status==='Out for Delivery'?'b-delivery':o.status==='Delivered'?'b-delivered':'b-cancelled';
-    return `<tr><td><b>${o.id}</b><br>${o.date}</td><td>${o.buyer}<br>${o.phone}<br>📍 ${o.location}</td><td>${o.items}</td><td><b>KES ${o.total.toLocaleString()}</b></td><td><span class="badge ${badgeClass}">${o.status}</span><br><select class="status" onchange="changeStatus(${i},this.value)"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Out for Delivery'?'selected':''}>Out for Delivery</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select></td><td><button class="small-btn" style="background:#25D366;color:#fff;" onclick="notifyBuyer(${i})">WhatsApp Buyer</button><br><button class="small-btn" style="background:#ff4444;color:#fff;" onclick="deleteOrder(${i})">Delete</button></td></tr>`;
-  }).join('')||'<tr><td colspan="6" style="text-align:center;">No orders yet. Orders will appear here when buyers checkout.</td></tr>';
+    let badgeClass=o.status.includes('Pending')?'b-pending':o.status==='Payment Confirmed'?'b-confirmed':o.status==='Seller Notified'?'b-delivery':o.status.includes('Delivered')?'b-delivered':o.status==='Seller Paid'?'b-paid':'b-cancelled';
+    return `<tr><td><b>${o.id}</b><br>${o.date}<br>M-Pesa: <b>${o.mpesaCode}</b></td><td>${o.buyer}<br>${o.buyerPhone}<br>📍 ${o.location}</td><td><b>${o.item}</b><br>Seller: ${o.seller}<br>Seller Phone: ${o.sellerPhone}</td><td><b>KES ${o.itemPrice.toLocaleString()}</b><br>You Keep: KES ${o.commission.toLocaleString()}<br>Seller Gets: KES ${o.sellerGets.toLocaleString()}</td><td><span class="badge ${badgeClass}">${o.status}</span><br><select class="status" onchange="changeStatus(${i},this.value)"><option ${o.status.includes('Pending')?'selected':''}>Pending - Verify Payment</option><option ${o.status==='Payment Confirmed'?'selected':''}>Payment Confirmed</option><option ${o.status==='Seller Notified'?'selected':''}>Seller Notified</option><option ${o.status==='Out for Delivery'?'selected':''}>Out for Delivery</option><option ${o.status==='Delivered - Buyer Confirmed'?'selected':''}>Delivered - Buyer Confirmed</option><option ${o.status==='Seller Paid'?'selected':''}>Seller Paid</option></select></td><td><button class="small-btn" style="background:#25D366;color:#fff;" onclick="notifySeller(${i})">📲 WHATSAPP SELLER</button><br><button class="small-btn" style="background:#2196F3;color:#fff;" onclick="notifyBuyer(${i})">WhatsApp Buyer</button><br><button class="small-btn" style="background:#00b894;color:#fff;" onclick="paySeller(${i})">💰 PAY SELLER NOW</button><br><button class="small-btn" style="background:#ff4444;color:#fff;" onclick="deleteOrder(${i})">Delete</button></td></tr>`;
+  }).join('')||'<tr><td colspan="6" style="text-align:center;">No orders yet</td></tr>';
   document.getElementById('listingsTable').innerHTML=allProducts.map((p,i)=>{
-    return `<tr><td>${p.name}<br><small>${p.desc}</small></td><td>${p.seller}<br>${p.phone}<br>${p.loc}</td><td>KES ${p.price.toLocaleString()}</td><td>${p.cat}</td><td><button class="small-btn" style="background:#ff4444;color:#fff;" onclick="deleteListing(${i})">Delete Item</button><br><button class="small-btn" style="background:#2196F3;color:#fff;" onclick="boostItem(${i})">Boost to TOP</button></td></tr>`;
+    let sellerGets=Math.round(p.price*0.9);
+    return `<tr><td>${p.name}</td><td>${p.seller}<br>${p.phone} (HIDDEN)</td><td>KES ${p.price.toLocaleString()} / Seller Gets KES ${sellerGets.toLocaleString()}</td><td><button class="small-btn" style="background:#ff4444;color:#fff;" onclick="deleteListing(${i})">Delete</button></td></tr>`;
   }).join('');
-  document.getElementById('deliveryList').innerHTML=orders.map(o=>`<div class="card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;"><span><b>${o.id}</b> - ${o.buyer} - ${o.location} - KES ${o.total.toLocaleString()}</span><span class="badge ${o.status==='Pending'?'b-pending':o.status==='Confirmed'?'b-confirmed':o.status==='Out for Delivery'?'b-delivery':'b-delivered'}">${o.status}</span></div>`).join('')||'<p>No deliveries yet</p>';
 }
-function changeStatus(i, newStatus){
-  orders[i].status=newStatus; localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin();
-  alert(`Order ${orders[i].id} changed to ${newStatus}`);
+function changeStatus(i, newStatus){ orders[i].status=newStatus; localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin(); }
+function notifySeller(i){
+  let o=orders[i];
+  let wa=o.sellerPhone.startsWith('0')?'254'+o.sellerPhone.slice(1):o.sellerPhone;
+  let msg=`Hi ${o.seller}! 🎉 GOOD NEWS from LUMARKET!\n\nYour item has been SOLD!\n\nItem: ${o.item}\nSold Price: KES ${o.itemPrice.toLocaleString()}\nBuyer Location: ${o.location} (Buyer name hidden for safety)\nOrder ID: ${o.id}\nM-Pesa Code from Buyer: ${o.mpesaCode}\n\nWHAT TO DO NOW:\nPlease bring the item to LUMARKET office / Wait for our pickup. Do NOT contact buyer directly.\n\nPAYMENT:\nAfter buyer clicks DELIVERED, you will be paid KES ${o.sellerGets.toLocaleString()} via M-Pesa to this number (${o.sellerPhone}).\nLUMARKET commission: KES ${o.commission.toLocaleString()}\n\nThank you for selling on LUMARKET!`;
+  orders[i].status='Seller Notified'; localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin();
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 function notifyBuyer(i){
-  let o=orders[i]; let wa=o.phone.startsWith('0')?'254'+o.phone.slice(1):o.phone;
-  let msg=`Hi ${o.buyer}! Your LUMARKET order ${o.id} is now: ${o.status}. Items: ${o.items}. Total: KES ${o.total}. We will deliver to ${o.location}. Thank you!`;
+  let o=orders[i]; let wa=o.buyerPhone.startsWith('0')?'254'+o.buyerPhone.slice(1):o.buyerPhone;
+  let msg=`Hi ${o.buyer}! Your LUMARKET order ${o.id} (${o.item}) is now: ${o.status}. We have notified the seller. We will deliver to ${o.location} soon. When you receive it, go to TRACK MY ORDER and click I HAVE RECEIVED IT. Thank you! - LUMARKET`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function paySeller(i){
+  let o=orders[i];
+  if(!o.status.includes('Delivered')){ if(!confirm("Buyer has NOT yet clicked DELIVERED. Pay seller anyway?")) return; }
+  let wa=o.sellerPhone.startsWith('0')?'254'+o.sellerPhone.slice(1):o.sellerPhone;
+  let msg=`Hi ${o.seller}! ✅ PAYMENT from LUMARKET.\n\nYour item ${o.item} (Order ${o.id}) has been delivered and buyer confirmed.\n\nWe are sending you KES ${o.sellerGets.toLocaleString()} via M-Pesa to ${o.sellerPhone} now.\nThank you for selling with LUMARKET!`;
+  alert(`PAY SELLER: Send KES ${o.sellerGets.toLocaleString()} to ${o.seller} - ${o.sellerPhone} via M-Pesa Send Money. Then click OK to WhatsApp seller.`);
+  orders[i].status='Seller Paid'; localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin();
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 function deleteOrder(i){ if(confirm("Delete this order?")){ orders.splice(i,1); localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin(); } }
-function clearOrders(){ if(confirm("Clear ALL orders?")){ orders=[]; localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin(); } }
 function deleteListing(i){
-  if(i < defaultProducts.length){ alert("This is a LUMARKET Official item. You can edit it in the code."); return; }
-  let sellerIdx=i-defaultProducts.length; sellerProducts.splice(sellerIdx,1); localStorage.setItem('lumarket_items',JSON.stringify(sellerProducts)); allProducts=[...defaultProducts,...sellerProducts]; renderAdmin(); render(); alert("Item deleted");
+  if(i < defaultProducts.length){ alert("LUMARKET Official item - edit in code"); return; }
+  let si=i-defaultProducts.length; sellerProducts.splice(si,1); localStorage.setItem('lumarket_items',JSON.stringify(sellerProducts)); allProducts=[...defaultProducts,...sellerProducts]; renderAdmin(); render();
 }
-function boostItem(i){
-  let p=allProducts[i]; allProducts.splice(i,1); allProducts.unshift(p);
-  if(i>=defaultProducts.length){ let si=i-defaultProducts.length; let item=sellerProducts.splice(si,1)[0]; sellerProducts.unshift(item); localStorage.setItem('lumarket_items',JSON.stringify(sellerProducts)); allProducts=[...defaultProducts,...sellerProducts]; }
-  renderAdmin(); render(); alert(p.name+" boosted to TOP!");
-}
-function addManualOrder(){
-  let buyer=document.getElementById('delBuyer').value||'Buyer';
-  let item=document.getElementById('delItem').value||'Item';
-  let loc=document.getElementById('delLocation').value||'Near Laikipia University';
-  let status=document.getElementById('delStatus').value;
-  let order={id:'LU'+Math.floor(1000+Math.random()*9000), buyer, phone:'-', location:loc, items:item, total:0, status, date:new Date().toLocaleString()};
-  orders.unshift(order); localStorage.setItem('lumarket_orders',JSON.stringify(orders)); renderAdmin(); alert("Delivery added!");
-}
-
-// ===== SECRET ADMIN ACCESS - HIDDEN =====
-// 1. Secret Link: add ?admin=1 to URL -> lumarket.html?admin=1
 const urlParams = new URLSearchParams(window.location.search);
-if(urlParams.get('admin') === '1'){
-  showTab('admin');
-}
-// 2. Secret Hold: Hold LUMARKET logo for 3 seconds
-let logoTimer;
-const logoEl = document.getElementById('logoSecret');
-logoEl.addEventListener('mousedown', ()=>{ logoTimer = setTimeout(()=> showTab('admin'), 3000); });
+if(urlParams.get('admin') === '1'){ showTab('admin'); }
+let logoTimer; const logoEl=document.getElementById('logoSecret');
+logoEl.addEventListener('mousedown', ()=>{ logoTimer=setTimeout(()=>showTab('admin'),3000); });
 logoEl.addEventListener('mouseup', ()=>{ clearTimeout(logoTimer); });
-logoEl.addEventListener('touchstart', ()=>{ logoTimer = setTimeout(()=> showTab('admin'), 3000); });
+logoEl.addEventListener('touchstart', ()=>{ logoTimer=setTimeout(()=>showTab('admin'),3000); });
 logoEl.addEventListener('touchend', ()=>{ clearTimeout(logoTimer); });
-// 3. Secret Key: Press 'a' 3 times quickly on keyboard
-let secretCount = 0;
-document.addEventListener('keydown', (e) => {
-  if(e.key.toLowerCase() === 'a'){
-    secretCount++;
-    if(secretCount >= 3){ showTab('admin'); secretCount = 0; }
-    setTimeout(()=> secretCount = 0, 2000);
-  }
-});
-
+let secretCount=0; document.addEventListener('keydown',(e)=>{ if(e.key.toLowerCase()==='a'){ secretCount++; if(secretCount>=3){ showTab('admin'); secretCount=0; } setTimeout(()=>secretCount=0,2000); } });
 render();
 </script>
 </body>
