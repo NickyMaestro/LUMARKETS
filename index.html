@@ -1,151 +1,298 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUMARKET - Buy & Sell Kenya</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMARKET - Buy & Sell Near Laikipia University</title>
 <style>
-body{font-family:Arial;margin:0;background:#fff5f5;padding-bottom:70px;color:#333}
-header{background:#d40000;color:white;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0} header p{margin:5px 0 0}
-.card{background:white;margin:10px;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ffcccc;border:1px solid #ffe0e0}
-.card img{width:100%;border-radius:10px;height:200px;object-fit:cover}
-input,button,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
-button{background:#d40000;color:white;border:none;font-weight:bold;cursor:pointer}
-button.white{background:white;color:#d40000;border:2px solid #d40000} button.green{background:#00a651} button.orange{background:#f39c12} button.grey{background:#666}
-.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:white;border-top:2px solid #d40000}
-.nav button{background:white;color:#333;border-radius:0;margin:0}
-.nav button.active{background:#d40000;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.grid .cat{background:white;border:2px solid #d40000;border-radius:12px;padding:15px;text-align:center;font-weight:bold;cursor:pointer}
-.grid .cat.active{background:#d40000;color:white}
-.badge{background:#d40000;color:white;padding:3px 9px;border-radius:10px;font-size:12px}
-.till{background:#fff0f0;border:2px dashed #d40000;padding:10px;border-radius:10px;text-align:center;margin:8px 0}
-.till b{font-size:20px;color:#d40000}
-.stat{display:flex;gap:10px}.stat div{flex:1;background:#ffecec;padding:12px;border-radius:10px;text-align:center}.stat b{font-size:22px;color:#d40000;display:block}
-#status{color:green;text-align:center}.hidden{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:15px}
-.modal>div{background:white;padding:18px;border-radius:12px;max-height:85vh;overflow:auto;width:100%;color:#111}
-.modal p{color:#111 !important}
-.no-price{background:#fff0f0;color:#d40000;font-weight:bold;text-align:center;padding:8px;border-radius:8px;margin:8px 0}
-.dash-box{background:#fff0f0;border:1px solid #ffcccc;padding:12px;border-radius:10px;margin:8px 0}
-.dash-box b{color:#d40000}
-.profile{background:#d40000;color:white;padding:14px;border-radius:12px}
-.profile b{font-size:18px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#222}
+.topbar{background:#d60000;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:bold}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#fff;border-bottom:3px solid #d60000;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.logo{font-size:28px;font-weight:900;color:#d60000}.logo span{color:#222}.logo small{display:block;font-size:10px;color:#666;font-weight:normal}
+.search{flex:1;min-width:180px}.search input{width:100%;padding:10px;border:2px solid #d60000;border-radius:25px;outline:none}
+.btn{padding:11px 18px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-red{background:#d60000;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-dark{background:#222;color:#fff}
+.hero{background:#d60000;color:#fff;padding:35px 20px;text-align:center}
+.hero h1{font-size:34px;line-height:1.1}.hero p{margin:12px 0}
+.hero a{display:inline-block;background:#fff;color:#d60000;padding:12px 25px;border-radius:25px;font-weight:bold;text-decoration:none;margin:5px}
+.hero a.outline{background:transparent;color:#fff;border:2px solid #fff}
+.tabs{display:flex;justify-content:center;gap:10px;padding:20px}
+.tabs button{padding:12px 22px;border:2px solid #d60000;border-radius:25px;background:#fff;color:#d60000;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#d60000;color:#fff}
+.section{max-width:1100px;margin:auto;padding:0 20px 30px}
+.section h2{color:#d60000;margin-bottom:15px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:25px}
+.cat{background:#fff;border:2px solid #eee;border-radius:15px;padding:15px;text-align:center;cursor:pointer}
+.cat.active,.cat:hover{border-color:#d60000}.cat div{font-size:30px}.cat b{display:block;font-size:14px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{border:1px solid #eee;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.card img{width:100%;height:200px;object-fit:cover;background:#f5f5f5}
+.card-body{padding:12px}.card-body h3{font-size:16px}.price{color:#d60000;font-weight:900;font-size:18px;margin:6px 0}.old{color:#999;text-decoration:line-through;font-size:13px;font-weight:normal}
+.seller{font-size:12px;color:#666;background:#fff5f5;padding:6px;border-radius:8px;margin:5px 0}
+.seller b{color:#d60000}
+.card button{width:100%;padding:11px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:5px}
+.add{background:#d60000;color:#fff}.wa{background:#fff;color:#25D366;border:2px solid #25D366 !important}
+.form-box{max-width:600px;margin:0 auto;background:#fff;border:2px solid #d60000;border-radius:15px;padding:20px}
+.form-box h2{color:#d60000;text-align:center;margin-bottom:15px}
+.form-box label{font-weight:bold;font-size:13px;display:block;margin-top:12px}
+.form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #ddd;border-radius:10px}
+.form-box textarea{height:80px}
+.preview{width:100%;height:200px;object-fit:cover;border-radius:10px;background:#f5f5f5;display:none;margin-top:10px}
+.how{background:#fff5f5;padding:25px 20px;text-align:center;border-top:2px solid #d60000;border-bottom:2px solid #d60000;margin:20px 0}
+footer{background:#222;color:#fff;padding:30px 20px;text-align:center}
+footer b{color:#ff4d4d}
+#cartDrawer{position:fixed;right:0;top:0;width:340px;max-width:92%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,0.2);padding:20px;display:none;z-index:200;overflow-y:auto}
+.cart-item{border-bottom:1px solid #eee;padding:10px 0}
+.badge{display:inline-block;background:#d60000;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px}
+@media(max-width:600px){.hero h1{font-size:26px}}
 </style>
 </head>
 <body>
-<header><h1>LUMARKET 🇰🇪</h1><p>Buy & Sell • Red & White • Pay via Till</p><div id="userBar" style="font-size:13px;margin-top:6px"></div></header>
 
-<div id="page-home">
-<div class="card"><h3 style="margin:0">🔍 Search</h3><input id="search" placeholder="Search Gas, Phone, Sofa, Laptop..."><button onclick="doSearch()">Search</button>
-<div class="till">💳 <b>PAY VIA TILL: <span id="tillTop">6889219</span></b><br><small>Buy Goods • LUMARKET • Send money then WhatsApp seller</small></div>
-<button class="white" onclick="openTerms()">📜 Terms & Regulations - Click to Read</button>
-<button class="orange" onclick="showPage('dash')">📊 Open My Dashboard</button>
-</div>
-<h2 style="padding:0 10px">Shop by Category</h2>
-<div class="grid" id="catGrid"></div>
-<h2 style="padding:0 10px">Products <span id="count"></span></h2>
-<div id="products" style="padding:0 10px"></div>
-</div>
+<div class="topbar">LUMARKET MARKETPLACE | Sellers Upload FREE | Buyers Pay via Till: 6889219 | WhatsApp: 0740263610</div>
 
-<div id="page-sell" class="hidden"><div class="card"><h2>Sell Product 📸</h2>
-<div id="sellLock"></div>
-<input id="pname" placeholder="Product Name e.g. Nike Shoes">
-<input id="pprice" placeholder="Price e.g. 1500 (leave empty for No Price)" type="number">
-<input id="pphone" placeholder="Your WhatsApp e.g. 0712345678">
-<select id="pcat"><option>Clothes</option><option>Shoes</option><option>Phones</option><option>Electronics</option><option>Home</option><option>Other</option></select>
-<label><input type="checkbox" id="pdeliver" checked style="width:auto"> ✅ I will DELIVER this product (Seller Must Deliver)</label>
-<label>Photo:</label><input type="file" id="pphoto" accept="image/*" capture="camera">
-<button id="uploadBtn">UPLOAD TO CLOUD ☁️</button><p id="status"></p>
-<div class="till">Buyer will pay to Till: <b id="tillSell">6889219</b></div>
-</div></div>
+<header>
+  <div class="logo">LU<span>MARKET</span><small>BUY & SELL NEAR LAikipia UNI</small></div>
+  <div class="search"><input type="text" id="searchInput" placeholder="Search gas, woofers, sufurias, clothes..." onkeyup="render()"></div>
+  <button class="btn btn-red" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  <button class="btn btn-green" onclick="showTab('sell')">+ Sell Item</button>
+</header>
 
-<!-- DASHBOARD - NEW FULL VERSION -->
-<div id="page-dash" class="hidden">
-<div class="card"><h2>📊 My Dashboard</h2>
-<div id="dashLock"></div>
-<div id="dashContent">
-<div class="profile"><div>👤 <b id="dashName">Guest</b></div><div id="dashPhone" style="font-size:14px;margin-top:4px">Not signed in</div><div style="font-size:13px;margin-top:6px">💳 Till: <b>6889219</b> • LUMARKET</div></div>
-<div class="stat" style="margin-top:10px"><div><b id="myCount">0</b>My Products</div><div><b id="myValue">0</b>Value Ksh</div><div><b id="allCount">0</b>All Products</div></div>
-<div class="dash-box">📈 <b>Your Shop Status:</b> <span id="shopStatus">No products yet - add your first product!</span></div>
-<div class="dash-box">💰 <b>Money Tip:</b> Buyers pay to Till <b>6889219</b>. Always confirm M-Pesa message before you deliver.</div>
-<button class="orange" onclick="showPage('sell')">+ Add New Product</button>
-<button class="green" onclick="showPage('home')">🛍️ View My Products on Home</button>
-<button class="white" onclick="openTerms()">📜 View Terms</button>
-<button class="grey" onclick="logout()">Logout</button>
-</div>
-</div>
-<h2 style="padding:0 10px">My Products</h2><div id="myProducts" style="padding:0 10px"></div>
+<div class="hero">
+  <h1>Buy & Sell Anything<br>Near Laikipia University</h1>
+  <p>Sellers upload a photo. Buyers find it. Buyer pays. Seller delivers.</p>
+  <a href="#" onclick="showTab('buy');return false;">I WANT TO BUY</a>
+  <a href="#" class="outline" onclick="showTab('sell');return false;">I WANT TO SELL</a>
+  <p style="font-size:13px;margin-top:10px;">M-Pesa Till: <b>6889219</b> • WhatsApp: 0740263610</p>
 </div>
 
-<div class="nav"><button id="btn-home" class="active" onclick="showPage('home')">🏠 Home</button><button id="btn-sell" onclick="showPage('sell')">➕ Sell</button><button id="btn-dash" onclick="showPage('dash')">📊 Dashboard</button><button onclick="openSignin()">👤 Sign In</button></div>
+<div class="tabs">
+  <button id="tabBuy" class="active" onclick="showTab('buy')">🛒 BUY ITEMS</button>
+  <button id="tabSell" onclick="showTab('sell')">📸 SELL AN ITEM</button>
+  <button onclick="showTab('how')">❓ HOW IT WORKS</button>
+</div>
 
-<div id="termsModal" class="modal hidden"><div><h2>📜 LUMARKET Terms & Regulations</h2>
-<p><b>1.</b> Seller MUST deliver the product as described. No fake products.</p>
-<p><b>2.</b> Buyer pays via <b>Till Number 6889219</b>. Keep M-Pesa message as proof.</p>
-<p><b>3.</b> Seller must confirm payment before delivery.</p>
-<p><b>4.</b> No stolen goods, no weapons, no illegal items.</p>
-<p><b>5.</b> Prices are in Kenya Shillings (Ksh) where shown. Some products have no price - ask seller on WhatsApp.</p>
-<p><b>6.</b> LUMARKET is a marketplace - we connect buyer & seller. Always meet in safe public place or use delivery.</p>
-<p><b>7.</b> If seller does not deliver after payment, report to LUMARKET on WhatsApp.</p>
-<p><b>8.</b> By using LUMARKET you agree to these terms.</p>
-<label><input type="checkbox" id="agreeTerms" style="width:auto"> I Agree to Terms</label>
-<button onclick="closeTerms()">Close / I Agree</button></div></div>
+<!-- BUY SECTION -->
+<div id="buySection" class="section">
+  <h2>Marketplace - All Items For Sale</h2>
+  <div class="cat-grid" id="catGrid">
+    <div class="cat active" onclick="setCat('all',this)"><div>🛍️</div><b>All Items</b></div>
+    <div class="cat" onclick="setCat('gas',this)"><div>🔥</div><b>Gas</b></div>
+    <div class="cat" onclick="setCat('sound',this)"><div>🔊</div><b>Woofers & Stands</b></div>
+    <div class="cat" onclick="setCat('appliance',this)"><div>🔌</div><b>Appliances</b></div>
+    <div class="cat" onclick="setCat('kitchen',this)"><div>🍳</div><b>Utensils</b></div>
+    <div class="cat" onclick="setCat('fashion',this)"><div>👕</div><b>Clothes</b></div>
+    <div class="cat" onclick="setCat('other',this)"><div>📦</div><b>Other</b></div>
+  </div>
+  <div class="p-grid" id="productGrid"></div>
+  <p id="noResult" style="display:none;text-align:center;padding:30px;color:#999;">No items found. Try another search or category.</p>
+</div>
 
-<div id="signinModal" class="modal hidden"><div><h2>👤 Sign In to LUMARKET</h2>
-<p style="font-size:13px;color:#666">Sign in to sell and to see your Dashboard.</p>
-<input id="sname" placeholder="Your Full Name">
-<input id="sphone" placeholder="Phone e.g. 0712345678">
-<button onclick="doSignin()">Sign In / Create Account</button>
-<button class="white" onclick="closeSignin()">Cancel</button></div></div>
+<!-- SELL SECTION -->
+<div id="sellSection" class="section" style="display:none;">
+  <div class="form-box">
+    <h2>📸 Sell Your Item - It's FREE</h2>
+    <p style="text-align:center;font-size:14px;color:#666;">Take a photo, upload it, buyers will contact you.</p>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = { apiKey: "AIzaSyC9l5YcAi5u_G9aIkzh26XktlOZHttxxyI", authDomain: "lumarket-959df.firebaseapp.com", projectId: "lumarket-959df", storageBucket: "lumarket-959df.firebasestorage.app", messagingSenderId: "724512480435", appId: "1:724512480435:web:8b3e029a54b75a050824c6", measurementId: "G-6G0SZM7GRT" };
-const app = initializeApp(firebaseConfig); const db = getFirestore(app);
-const CLOUD_NAME = "ljndprux"; const UPLOAD_PRESET = "lumarket";
-const TILL_NUMBER = "6889219";
-document.getElementById('tillTop').innerText = TILL_NUMBER; document.getElementById('tillSell').innerText = TILL_NUMBER;
-let allProducts=[]; let searchText=""; let activeCat="All";
-const cats=[["All","🛍️ All"],["Clothes","👕 Clothes"],["Shoes","👟 Shoes"],["Phones","📱 Phones"],["Electronics","💻 Electronics"],["Home","🏠 Home"],["Other","📦 Other"]];
-const DEMO_PRODUCTS = [
-  {id:"demo-gas", name:"Gas Cylinder - 6kg Complete", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999999},
-  {id:"demo-gas13", name:"Gas Cylinder - 13kg Complete", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1604262591675-2b3e6e2b1b0a?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999998},
-  {id:"demo-phone", name:"Smart Phone - Good Condition", cat:"Phones", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999997},
-  {id:"demo-phone2", name:"Smart Phone - New Model", cat:"Phones", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1592899677977-9cade05b2a70?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999996},
-  {id:"demo-cupboard", name:"Cupboard / Wardrobe - Strong & Spacious", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999995},
-  {id:"demo-cupboard2", name:"Kitchen Cupboard - Modern Design", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999994},
-  {id:"demo-sofa", name:"Good Sofa Set - 3 Seater + 2 Seater", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999993},
-  {id:"demo-sofa2", name:"Luxury Sofa Set - Very Comfortable", cat:"Home", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999992},
-  {id:"demo-laptop", name:"Laptop - HP / Lenovo - Good Battery", cat:"Electronics", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999991},
-  {id:"demo-laptop2", name:"Laptop - For School & Office Work", cat:"Electronics", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999990},
-  {id:"demo-clothes", name:"Clothes - Trendy Hoodies & T-Shirts", cat:"Clothes", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999989},
-  {id:"demo-clothes2", name:"Clothes - Dresses, Jeans & Jackets", cat:"Clothes", price:"", phone:"0712345678", seller:"LUMARKET", image:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800", deliver:true, till:TILL_NUMBER, createdAt:9999999999988}
+    <label>1. Take / Upload Photo of Your Item *</label>
+    <input type="file" id="itemImage" accept="image/*" onchange="previewImage(event)">
+    <img id="previewImg" class="preview">
+
+    <label>2. Item Name *</label>
+    <input type="text" id="itemName" placeholder="e.g. 6kg Gas Cylinder + Burner">
+
+    <label>3. Category *</label>
+    <select id="itemCat">
+      <option value="gas">Gas & Cylinders</option>
+      <option value="sound">Woofers & Stands</option>
+      <option value="appliance">Electric Appliances</option>
+      <option value="kitchen">Utensils</option>
+      <option value="fashion">Clothes</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label>4. Price (KES) *</label>
+    <input type="number" id="itemPrice" placeholder="e.g. 4500">
+
+    <label>5. Condition</label>
+    <select id="itemCondition"><option>New</option><option>Used - Like New</option><option>Used - Good</option></select>
+
+    <label>6. Description</label>
+    <textarea id="itemDesc" placeholder="Describe your item, why you are selling, delivery area..."></textarea>
+
+    <label>7. Your Name *</label>
+    <input type="text" id="sellerName" placeholder="e.g. Kevin">
+
+    <label>8. Your WhatsApp Number *</label>
+    <input type="text" id="sellerPhone" placeholder="e.g. 0740263610">
+
+    <label>9. Your Location</label>
+    <input type="text" id="sellerLocation" placeholder="e.g. Near Laikipia University, Hostel B">
+
+    <button class="btn btn-red" style="width:100%;margin-top:18px;padding:15px;font-size:16px;" onclick="publishItem()">PUBLISH MY ITEM →</button>
+    <p style="font-size:12px;text-align:center;margin-top:10px;color:#666;">By publishing, buyers will see your item and contact you on WhatsApp to buy.</p>
+  </div>
+
+  <h2 style="margin-top:30px;">My Listed Items</h2>
+  <div class="p-grid" id="myItems"></div>
+</div>
+
+<!-- HOW SECTION -->
+<div id="howSection" class="section" style="display:none;">
+  <div class="how">
+    <h2 style="color:#d60000;">How LUMARKET Works</h2>
+    <p><b style="color:#d60000;">FOR SELLERS:</b><br>1. Click SELL AN ITEM<br>2. Take a photo & upload it<br>3. Add price + WhatsApp number<br>4. Buyer contacts you → You deliver</p><br>
+    <p><b style="color:#d60000;">FOR BUYERS:</b><br>1. Search / Browse items<br>2. Click BUY / WhatsApp Seller<br>3. Pay via M-Pesa Till 6889219 or Pay on Delivery<br>4. Seller transfers item to you</p><br>
+    <p>Admin WhatsApp: <b>0740263610</b> | Till: <b>6889219</b></p>
+  </div>
+</div>
+
+<div id="cartDrawer">
+  <h3>Your Cart <span style="float:right;cursor:pointer;" onclick="toggleCart()">X</span></h3>
+  <div id="cartItems"></div>
+  <h3 style="margin-top:15px;">Total: KES <span id="cartTotal">0</span></h3>
+  <input type="text" id="buyerName" placeholder="Your Name" style="width:100%;padding:10px;margin-top:10px;border:1px solid #ddd;border-radius:8px;">
+  <input type="text" id="buyerLocation" placeholder="Your Hostel / Location" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;">
+  <button class="btn btn-green" style="width:100%;margin-top:12px;" onclick="checkout()">CHECKOUT VIA WHATSAPP</button>
+  <p style="font-size:12px;margin-top:8px;">Pay via M-Pesa Till: <b style="color:#d60000;">6889219</b> or Pay on Delivery</p>
+</div>
+
+<footer>
+  <h3>LUMARKET</h3>
+  <p>Buy & Sell Near Laikipia University, Nyahururu</p><br>
+  <p><b>Call / WhatsApp:</b> 0740263610</p>
+  <p><b>M-Pesa Till:</b> 6889219</p>
+  <p style="margin-top:10px;font-size:13px;">Sellers upload FREE. Buyers pay safely. Sellers deliver.</p>
+</footer>
+
+<script>
+// DEFAULT ITEMS - so site is not empty
+let defaultProducts = [
+  {name:"6kg Gas Cylinder + Burner - Full Set", price:4500, old:5500, cat:"gas", cond:"New", desc:"Full set, ready to use. Delivery around campus.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=500"},
+  {name:"Bluetooth Woofer - Heavy Bass", price:6500, old:7500, cat:"sound", cond:"New", desc:"Loud bass, perfect for hostel.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"},
+  {name:"Electric Kettle 1.8L", price:1800, old:2200, cat:"appliance", cond:"New", desc:"Fast boiling, auto cut-off.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?w=500"},
+  {name:"Sufuria Set - 5 Pcs", price:2800, old:3500, cat:"kitchen", cond:"New", desc:"Non-stick, strong handles.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1584990347449-a2d4c2c7e1e8?w=500"},
+  {name:"Hoodie - Unisex", price:1500, old:2000, cat:"fashion", cond:"New", desc:"Warm, all sizes available.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
+  {name:"TV Stand - Modern Wooden", price:4800, old:5800, cat:"sound", cond:"New", desc:"Strong wood, easy to assemble.", seller:"LUMARKET Official", phone:"0740263610", loc:"Near Laikipia University", img:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500"},
 ];
-function renderCats(){ document.getElementById('catGrid').innerHTML = cats.map(c=>`<div class="cat ${activeCat===c[0]?'active':''}" onclick="setCat('${c[0]}')">${c[1]}</div>`).join(''); }
-window.setCat=(c)=>{activeCat=c; renderCats(); render();};
-window.showPage=(p)=>{ document.getElementById('page-home').classList.toggle('hidden',p!=='home'); document.getElementById('page-sell').classList.toggle('hidden',p!=='sell'); document.getElementById('page-dash').classList.toggle('hidden',p!=='dash'); document.getElementById('btn-home').classList.toggle('active',p==='home'); document.getElementById('btn-sell').classList.toggle('active',p==='sell'); document.getElementById('btn-dash').classList.toggle('active',p==='dash'); window.scrollTo(0,0); updateUserBar(); render(); };
-window.doSearch=()=>{searchText=document.getElementById('search').value.toLowerCase(); render();};
-window.openTerms=()=>document.getElementById('termsModal').classList.remove('hidden');
-window.closeTerms=()=>{ if(!document.getElementById('agreeTerms').checked){ alert("Please tick I Agree"); return; } localStorage.setItem("lumarketTerms","yes"); document.getElementById('termsModal').classList.add('hidden'); };
-window.openSignin=()=>document.getElementById('signinModal').classList.remove('hidden');
-window.closeSignin=()=>document.getElementById('signinModal').classList.add('hidden');
-window.doSignin=()=>{ const n=document.getElementById('sname').value.trim(); const ph=document.getElementById('sphone').value.trim(); if(!n||!ph){alert("Enter name & phone");return;} localStorage.setItem("lumarketUser", JSON.stringify({name:n,phone:ph})); closeSignin(); updateUserBar(); alert("Welcome "+n+"! You can now sell."); showPage('dash'); };
-window.logout=()=>{ localStorage.removeItem("lumarketUser"); updateUserBar(); render(); alert("Logged out"); };
-function getUser(){ try{return JSON.parse(localStorage.getItem("lumarketUser")||"null")}catch(e){return null} }
-function updateUserBar(){ const u=getUser(); document.getElementById('userBar').innerHTML = u? `👤 Hello, ${u.name} • <a href="#" onclick="logout();return false" style="color:white;text-decoration:underline">Logout</a>` : `👤 Not signed in • <a href="#" onclick="openSignin();return false" style="color:white;text-decoration:underline">Sign In to Sell</a>`; const lock=document.getElementById('sellLock'); if(lock) lock.innerHTML = u? `<p style="color:green">✅ Signed in as ${u.name}</p>` : `<p style="color:#d40000">⚠️ You must Sign In first to sell. <button onclick="openSignin()">Sign In</button></p>`; const dashLock=document.getElementById('dashLock'); const dashContent=document.getElementById('dashContent'); if(dashLock){ if(u){ dashLock.innerHTML=""; if(dashContent) dashContent.style.display="block"; document.getElementById('dashName').innerText=u.name; document.getElementById('dashPhone').innerText="📱 "+u.phone; } else { dashLock.innerHTML=`<p style="color:#d40000">⚠️ Sign In to see your Dashboard. <button onclick="openSignin()">Sign In</button></p>`; if(dashContent) dashContent.style.display="none"; document.getElementById('dashName').innerText="Guest"; document.getElementById('dashPhone').innerText="Not signed in"; } } }
-window.delProduct=async(id)=>{ if(!confirm("Delete?"))return; if(id.startsWith("demo-")){alert("This is a showcase product");return;} await deleteDoc(doc(db,"products",id)); let mine=JSON.parse(localStorage.getItem("myLumarket")||"[]").filter(x=>x!==id); localStorage.setItem("myLumarket",JSON.stringify(mine)); };
-document.getElementById('uploadBtn').onclick=async()=>{ const u=getUser(); if(!u){ alert("Please Sign In first"); openSignin(); return; } if(localStorage.getItem("lumarketTerms")!=="yes"){ alert("Please read & agree Terms first"); openTerms(); return; } const name=document.getElementById('pname').value; const price=document.getElementById('pprice').value; const phone=document.getElementById('pphone').value||u.phone; const cat=document.getElementById('pcat').value; const deliver=document.getElementById('pdeliver').checked; const file=document.getElementById('pphoto').files[0]; if(!name||!file){alert("Fill name and photo - price can be left empty for No Price");return;} if(!deliver){alert("Seller MUST agree to deliver");return;} document.getElementById('status').innerText="Uploading to Cloud..."; try{ const fd=new FormData(); fd.append("file",file); fd.append("upload_preset",UPLOAD_PRESET); const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:fd}); const data=await res.json(); if(!data.secure_url) throw new Error("Cloudinary failed"); const d=await addDoc(collection(db,"products"),{name,price:price||"",phone,cat,image:data.secure_url,deliver:true,seller:u.name,till:TILL_NUMBER,createdAt:Date.now()}); let mine=JSON.parse(localStorage.getItem("myLumarket")||"[]"); mine.push(d.id); localStorage.setItem("myLumarket",JSON.stringify(mine)); document.getElementById('status').innerText="✅ Uploaded!"; document.getElementById('pname').value=""; document.getElementById('pprice').value=""; showPage('dash'); }catch(e){ document.getElementById('status').innerText="❌ "+e.message; } };
-function render(){ let list=allProducts.filter(p=> (p.name+" "+p.cat).toLowerCase().includes(searchText) && (activeCat==="All"||p.cat===activeCat)); document.getElementById('count').innerText=`(${list.length})`; document.getElementById('products').innerHTML=list.map(p=>{
-  const hasPrice = p.price && String(p.price).trim()!=="";
-  const priceHtml = hasPrice ? `<p><b style="color:#d40000;font-size:18px">Ksh ${p.price}</b></p>` : `<div class="no-price">💬 NO PRICE - Ask Seller on WhatsApp</div>`;
-  const tillText = hasPrice ? `<div class="till">Pay Till: <b>${p.till||TILL_NUMBER}</b><br><small>Send Ksh ${p.price} then WhatsApp seller</small></div>` : `<div class="till">Pay Till: <b>${p.till||TILL_NUMBER}</b><br><small>Ask seller for price first, then pay to Till</small></div>`;
-  const waText = hasPrice ? `Hi ${p.seller||''}, I want ${p.name} - Ksh ${p.price} on LUMARKET. I will pay Till ${TILL_NUMBER}` : `Hi ${p.seller||''}, I want ${p.name} on LUMARKET. What is the price? I will pay Till ${TILL_NUMBER}`;
-  return `<div class="card"><img src="${p.image}" onerror="this.src='https://via.placeholder.com/400x300?text=LUMARKET'"><span class="badge">${p.cat||'Other'}</span> <span style="font-size:12px">👤 ${p.seller||'Seller'}</span><h3 style="margin:8px 0 0">${p.name}</h3>${priceHtml}<p style="font-size:13px">🚚 <b>Seller Will Deliver</b> ✅</p>${tillText}<a href="https://wa.me/254${(p.phone||'').slice(-9)}?text=${encodeURIComponent(waText)}"><button>Buy on WhatsApp</button></a><a href="https://wa.me/254${(p.phone||'').slice(-9)}"><button class="white">Chat Seller</button></a></div>`;
-}).join('')||"<p style='padding:10px'>No products in this category yet.</p>"; let mineIds=JSON.parse(localStorage.getItem("myLumarket")||"[]"); let mine=allProducts.filter(p=>mineIds.includes(p.id)); let total=mine.reduce((s,p)=>s+Number(p.price||0),0); document.getElementById('myCount').innerText=mine.length; document.getElementById('myValue').innerText=total.toLocaleString(); document.getElementById('allCount').innerText=allProducts.length; const statusEl=document.getElementById('shopStatus'); if(statusEl){ if(mine.length===0) statusEl.innerText="No products yet - add your first product!"; else if(mine.length===1) statusEl.innerText="You have 1 product live! Buyers can see it now."; else statusEl.innerText=`You have ${mine.length} products live! Good job, keep adding.`; } document.getElementById('myProducts').innerHTML=mine.map(p=>`<div class="card"><img src="${p.image}"><h3>${p.name} - ${p.price?('Ksh '+p.price):'No Price'}</h3><p>${p.cat} • Till ${p.till||TILL_NUMBER}</p><button style="background:#666" onclick="delProduct('${p.id}')">🗑️ Delete</button></div>`).join('')||"<p style='padding:10px'>You haven't uploaded yet. Tap + Add New Product above.</p>"; }
-renderCats(); updateUserBar();
-const q=query(collection(db,"products"),orderBy("createdAt","desc")); onSnapshot(q,(snap)=>{allProducts=[...DEMO_PRODUCTS]; snap.forEach(d=>allProducts.push({id:d.id,...d.data()})); render();},()=>{allProducts=[...DEMO_PRODUCTS]; render();});
+
+// Load seller items from browser storage
+let sellerProducts = JSON.parse(localStorage.getItem('lumarket_items') || '[]');
+let allProducts = [...defaultProducts, ...sellerProducts];
+let currentCat = 'all';
+let cart = [];
+let tempImage = "";
+
+function showTab(tab){
+  document.getElementById('buySection').style.display = tab==='buy' ? 'block' : 'none';
+  document.getElementById('sellSection').style.display = tab==='sell' ? 'block' : 'none';
+  document.getElementById('howSection').style.display = tab==='how' ? 'block' : 'none';
+  document.getElementById('tabBuy').classList.toggle('active', tab==='buy');
+  document.getElementById('tabSell').classList.toggle('active', tab==='sell');
+  if(tab==='buy') render();
+  if(tab==='sell') renderMyItems();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setCat(c, el){
+  currentCat = c;
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+function previewImage(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    tempImage = ev.target.result;
+    let img = document.getElementById('previewImg');
+    img.src = tempImage; img.style.display='block';
+  };
+  reader.readAsDataURL(file);
+}
+function publishItem(){
+  let name = document.getElementById('itemName').value.trim();
+  let price = document.getElementById('itemPrice').value.trim();
+  let seller = document.getElementById('sellerName').value.trim();
+  let phone = document.getElementById('sellerPhone').value.trim();
+  if(!name || !price || !seller || !phone){ alert("Please fill Name, Price, Your Name and WhatsApp Number"); return; }
+  if(!tempImage){ alert("Please upload a photo of your item first"); return; }
+  let newItem = {
+    name: name,
+    price: parseInt(price),
+    old: parseInt(price)+500,
+    cat: document.getElementById('itemCat').value,
+    cond: document.getElementById('itemCondition').value,
+    desc: document.getElementById('itemDesc').value,
+    seller: seller,
+    phone: phone,
+    loc: document.getElementById('sellerLocation').value || "Near Laikipia University",
+    img: tempImage,
+    isSeller: true
+  };
+  sellerProducts.push(newItem);
+  localStorage.setItem('lumarket_items', JSON.stringify(sellerProducts));
+  allProducts = [...defaultProducts, ...sellerProducts];
+  alert("✅ Your item is LIVE! Buyers can now see it.");
+  // Clear form
+  document.getElementById('itemName').value=""; document.getElementById('itemPrice').value=""; document.getElementById('itemDesc').value="";
+  tempImage=""; document.getElementById('previewImg').style.display='none';
+  renderMyItems(); showTab('buy');
+}
+function render(){
+  let q = document.getElementById('searchInput').value.toLowerCase();
+  let list = allProducts.filter(p => (currentCat==='all' || p.cat===currentCat) && p.name.toLowerCase().includes(q));
+  document.getElementById('noResult').style.display = list.length===0 ? 'block' : 'none';
+  document.getElementById('productGrid').innerHTML = list.map((p,idx)=>{
+    let waPhone = p.phone.startsWith('0') ? '254'+p.phone.slice(1) : p.phone;
+    return `
+    <div class="card">
+      <img src="${p.img}">
+      <div class="card-body">
+        <span class="badge">${p.cat.toUpperCase()} • ${p.cond}</span>
+        <h3 style="margin-top:6px;">${p.name}</h3>
+        <div class="price">KES ${p.price.toLocaleString()} <span class="old">KES ${p.old.toLocaleString()}</span></div>
+        <div class="seller">Seller: <b>${p.seller}</b><br>📍 ${p.loc}<br>📞 ${p.phone}</div>
+        <p style="font-size:13px;color:#666;">${p.desc}</p>
+        <button class="add" onclick="addToCart(${allProducts.indexOf(p)})">ADD TO CART</button>
+        <button class="wa" onclick="buySingle(${allProducts.indexOf(p)})">I WANT THIS - WHATSAPP SELLER</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderMyItems(){
+  document.getElementById('myItems').innerHTML = sellerProducts.length===0 ? '<p>No items yet. Upload your first item above.</p>' : sellerProducts.map(p=>`
+    <div class="card"><img src="${p.img}"><div class="card-body"><h3>${p.name}</h3><div class="price">KES ${p.price.toLocaleString()}</div><div class="seller">Seller: <b>${p.seller}</b></div></div></div>
+  `).join('');
+}
+function addToCart(idx){
+  cart.push(allProducts[idx]); updateCart(); alert(allProducts[idx].name + " added to cart!");
+}
+function updateCart(){
+  document.getElementById('cartCount').innerText = cart.length;
+  let total = cart.reduce((s,p)=>s+p.price,0);
+  document.getElementById('cartTotal').innerText = total.toLocaleString();
+  document.getElementById('cartItems').innerHTML = cart.map(p=>`<div class="cart-item"><b>${p.name}</b><br><span>KES ${p.price.toLocaleString()} - Seller: ${p.seller} (${p.phone})</span></div>`).join('') || '<p>Cart is empty</p>';
+}
+function toggleCart(){ let d=document.getElementById('cartDrawer'); d.style.display = d.style.display==='block'?'none':'block'; updateCart(); }
+function buySingle(idx){
+  let p = allProducts[idx];
+  let waPhone = p.phone.startsWith('0') ? '254'+p.phone.slice(1) : p.phone;
+  let msg = `Hi ${p.seller}! I saw your item on LUMARKET and I want it:\n\n${p.name} - KES ${p.price}\nCondition: ${p.cond}\n\nIs it still available?`;
+  window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function checkout(){
+  if(cart.length===0){ alert("Cart is empty"); return; }
+  let name = document.getElementById('buyerName').value || 'Buyer';
+  let loc = document.getElementById('buyerLocation').value || 'Not given';
+  let items = cart.map(p=>`- ${p.name} (KES ${p.price}) - Seller: ${p.seller} ${p.phone}`).join("\n");
+  let total = cart.reduce((s,p)=>s+p.price,0);
+  let msg = `Hi LUMARKET! New Order:\n\nBuyer: ${name}\nLocation: ${loc}\n\nItems:\n${items}\n\nTotal: KES ${total}\nPayment: Till 6889219 / Pay on Delivery\n\nPlease arrange delivery.`;
+  // Send to admin + also to each seller via admin for now
+  window.open(`https://wa.me/254740263610?text=${encodeURIComponent(msg)}`,'_blank');
+}
+render();
 </script>
 </body>
 </html>
