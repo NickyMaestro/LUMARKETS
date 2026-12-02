@@ -21,8 +21,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .tabs button{padding:11px 18px;border:2px solid #d60000;border-radius:25px;background:#fff;color:#d60000;font-weight:bold;cursor:pointer}
 .tabs button.active{background:#d60000;color:#fff}
 .section{max-width:1100px;margin:auto;padding:0 18px 30px}
-.card{background:#fff;border:1px solid #eee;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.card{background:#fff;border:1px solid #eee;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);position:relative}
 .card img{width:100%;height:95px;object-fit:cover;background:#f5f5f5}
+.card.sold{opacity:0.7}
+.card.sold img{filter:grayscale(100%)}
+.sold-badge{position:absolute;top:8px;left:8px;background:#d60000;color:#fff;padding:5px 10px;border-radius:15px;font-weight:900;font-size:12px;z-index:2;transform:rotate(-5deg)}
 .card-body{padding:12px}.price{color:#d60000;font-weight:900;font-size:18px;margin:6px 0}.old{color:#999;text-decoration:line-through;font-size:13px}
 .p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .form-box{max-width:600px;margin:0 auto;background:#fff;border:2px solid #d60000;border-radius:15px;padding:20px}
@@ -183,9 +186,24 @@ async function loadFromSupabase(){
     sellerProducts = (p||[]).map(r=>({id:r.id, name:r.name, price:r.price, old:r.old||r.price, cat:r.cat||'other', cond:r.cond||'New', desc:r.description||r.desc||'', seller:r.seller||'', phone:r.phone||'', loc:r.loc||'', img:r.img||''}));
     allProducts=[...defaultProducts, ...sellerProducts];
     const {data:o, error:oe} = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
-    if(!oe) orders=(o||[]).map(r=>({id:r.id, orderId:r.order_code||r.id, buyer:r.buyer, buyer_phone:r.buyer_phone, location:r.location, mpesa_code:r.mpesa_code, item:r.item, item_price:r.item_price, delivery_fee:r.delivery_fee, total_paid:r.total_paid, seller:r.seller, seller_phone:r.seller_phone, seller_gets:r.seller_gets, commission:r.commission, status:r.status, date:r.date||r.created_at}));
+    if(!oe) orders=(o||[]).map(r=>({id:r.id, orderId:r.order_code||r.id, buyer:r.buyer, buyer_phone:r.buyer_phone, location:r.location, mpesa_code:r.mpesa_code, item:r.item, item_price:r.item_price, delivery_fee:r.delivery_fee, total_paid:r.total_paid, seller:r.seller, seller_phone:r.seller_phone, seller_gets:r.seller_gets, commission:r.commission, status:r.status, date:r.date||r.created_at, rawTime:r.created_at||r.date}));
   }catch(e){ st.innerHTML='● Offline - Using demo mode'; st.style.color='red'; console.log(e.message); }
   render();
+}
+// NEW: Check if product is sold and how long ago
+function getSoldInfo(productName){
+  // Find latest order containing this exact item name
+  let found = null;
+  for(let o of orders){
+    if(o.item && o.item.includes(productName)){
+      if(o.status !== 'CANCELLED'){ found = o; break; }
+    }
+  }
+  if(!found) return null;
+  let orderTime = new Date(found.rawTime).getTime();
+  if(isNaN(orderTime)) orderTime = Date.now();
+  let ageHours = (Date.now() - orderTime) / (1000*60*60);
+  return {order: found, ageHours: ageHours, isExpired: ageHours >= 24};
 }
 function showTab(tab){
   ['buySection','sellSection','adminSection','howSection','trackSection'].forEach(id=>document.getElementById(id).style.display='none');
@@ -236,13 +254,28 @@ async function publishItem(){
 function render(){
   let q=document.getElementById('searchInput').value.toLowerCase();
   let list=allProducts.filter(p=>(currentCat==='all'||p.cat===currentCat)&&p.name.toLowerCase().includes(q));
+  // NEW: Hide items sold more than 24hrs ago
+  list = list.filter(p=>{
+    let sold = getSoldInfo(p.name);
+    if(sold && sold.isExpired) return false; // Hide after 24hrs
+    return true;
+  });
   document.getElementById('productGrid').innerHTML=list.map((p,i)=>{
     let idx=allProducts.indexOf(p);
     let img = p.img || 'https://via.placeholder.com/500x400?text=LUMARKET';
-    return `<div class="card"><img src="${img}" onerror="this.src='https://via.placeholder.com/500x400?text=LUMARKET'"><div class="card-body"><b>${p.name}</b><div class="price">KES ${p.price.toLocaleString()} <span class="old">KES ${p.old.toLocaleString()}</span></div><p style="font-size:12px;color:#666;">+ KES 50 Delivery<br>Seller: <b style="color:#d60000;">${p.seller}</b> | ${p.loc} | ${p.cond}<br>${p.desc}<br><span style="color:green;">✓ Verified by LUMARKET - Pay to Till 6889219</span></p><button class="btn btn-red" style="width:100%;margin-top:8px;" onclick="addToCart(${idx})">BUY NOW - PAY TO LUMARKET</button></div></div>`;
+    let sold = getSoldInfo(p.name);
+    let isSold = sold && !sold.isExpired;
+    let hoursLeft = isSold ? Math.max(0, Math.ceil(24 - sold.ageHours)) : 0;
+    let btnHtml = isSold ? `<button class="btn" style="width:100%;margin-top:8px;background:#999;color:#fff;" disabled>🔴 SOLD - Will disappear in ${hoursLeft}h</button>` : `<button class="btn btn-red" style="width:100%;margin-top:8px;" onclick="addToCart(${idx})">BUY NOW - PAY TO LUMARKET</button>`;
+    return `<div class="card ${isSold?'sold':''}">${isSold?'<div class="sold-badge">🔴 SOLD</div>':''}<img src="${img}" onerror="this.src='https://via.placeholder.com/500x400?text=LUMARKET'"><div class="card-body"><b>${p.name}</b><div class="price">KES ${p.price.toLocaleString()} <span class="old">KES ${p.old.toLocaleString()}</span></div><p style="font-size:12px;color:#666;">+ KES 50 Delivery<br>Seller: <b style="color:#d60000;">${p.seller}</b> | ${p.loc} | ${p.cond}<br>${p.desc}<br><span style="color:green;">✓ Verified by LUMARKET - Pay to Till 6889219</span></p>${btnHtml}</div></div>`;
   }).join('')||'<p>No items found</p>';
 }
-function addToCart(idx){ cart.push(allProducts[idx]); updateCart(); toggleCart(); }
+function addToCart(idx){
+  let p = allProducts[idx];
+  let sold = getSoldInfo(p.name);
+  if(sold && !sold.isExpired){ alert("This item is already SOLD!"); return; }
+  cart.push(p); updateCart(); toggleCart();
+}
 function updateCart(){
   document.getElementById('cartCount').innerText=cart.length;
   let subtotal=cart.reduce((s,p)=>s+p.price,0);
@@ -269,7 +302,7 @@ async function checkout(){
   const row={order_code:orderId, buyer, buyer_phone:phone, location:loc, mpesa_code:code, item:itemNames, item_price:subtotal, delivery_fee:DELIVERY_FEE, total_paid:total, seller:sellerNames, seller_phone:sellerPhones, seller_gets:sellerGets, commission:commission+DELIVERY_FEE, status:'PENDING', date:new Date().toLocaleString()};
   const {error}=await supabaseClient.from('orders').insert([row]);
   if(error){ alert("Order NOT saved: "+error.message); return; }
-  alert(`✅ ORDER PLACED & SAVED LIVE!\nOrder ID: ${orderId}\nTotal Paid: KES ${total.toLocaleString()} to Till 6889219\nSAVE your Order ID: ${orderId} to TRACK it.`);
+  alert(`✅ ORDER PLACED & SAVED LIVE!\nOrder ID: ${orderId}\nTotal Paid: KES ${total.toLocaleString()} to Till 6889219\nSAVE your Order ID: ${orderId} to TRACK it.\nItem will now show SOLD and disappear after 24hrs.`);
   cart=[]; updateCart(); toggleCart(); await loadFromSupabase();
 }
 async function trackOrder(){
